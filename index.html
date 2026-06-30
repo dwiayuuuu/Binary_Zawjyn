@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Binary dalam Perspektif Zawjayn</title>
+
+    <!-- Bootstrap 5 & Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            color: #0d1117;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVBAR (Gaya WebMD - Putih Bersih Minimalis Border Tipis) */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 0;
+        }
+
+        .navbar-brand span {
+            color: #0f172a;
+        }
+
+        .nav-link {
+            color: #484f58 !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #0284c7 !important; /* Warna aksen biru khas portal informasi ilmiah */
+        }
+
+        /* HERO SECTION */
+        /* ==========================================================================
+   CSS HERO THEME GELAP (DARK TECH STYLE)
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Menggunakan abu-abu gelap kebiruan yang sangat premium */
+    background: #ffffff; 
+    padding: 120px 0 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Tipografi Heading di Tema Gelap */
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff; /* Judul utama menjadi putih bersih */
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Warna aksen biner menggunakan Biru Cyan Terang agar menyala di background gelap */
+.hero h1 span {
+    color: #123eb4; 
+}
+
+/* Subtitle Teks Pendukung */
+.hero p {
+    font-size: 1.1rem;
+    color: #000000; /* Abu-abu terang agar teks penjelasan tetap nyaman dibaca */
+    line-height: 1.6;
+}
+
+/* Tombol Khusus Tema Gelap agar Lebih Kontras */
+.btn-custom {
+    background: #38bdf8;
+    color: #0f172a; /* Teks tombol gelap di atas background terang */
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 8px;
+    border: 1px solid #38bdf8;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.btn-custom:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+/* Pengatur Gambar Wajah Biner */
+.img-hero-responsive {
+    max-height: 440px;
+    width: auto !important;
+    object-fit: contain;
+    display: block;
+    
+    /* Efek pendaran cahaya biru (neon glow effect) di sekitar siluet wajah biner */
+    filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.15));
+    
+    animation: floatAnimation 4s ease-in-out infinite;
+}
+
+
+/* Responsivitas Layar HP */
+@media (max-width: 767.98px) {
+    .hero { min-height: auto; padding: 140px 0 60px 0; }
+    .hero h1 { font-size: 2.2rem !important; }
+    .img-hero-responsive { max-height: 280px; margin-top: 30px; }
+}
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-grey {
+            background: #123eb4; 
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        /* TOMBOL UTAMA MODERN */
+        .btn-custom {
+            background:  #123eb4; 
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: 1px solid #0d1117;
+            transition: all 0.2s ease;
+        }
+
+        .btn-custom:hover {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* KARTU INFORMASI (Gaya Grid WebMD - Bersih, Bayangan Lembut, Grayscale Minimalis) */
+        .card-binary-custom {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-binary-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+            border-color: #cbd5e1 !important;
+        }
+
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 190px;
+            background: #f1f5f9;
+        }
+
+        .card-img-top-custom {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            opacity: 0.85;
+            transition: all 0.4s ease;
+        }
+
+        .card-binary-custom:hover .card-img-top-custom {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        .card-title-custom {
+            color: #0d1117 !important;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .border-tipis-custom {
+            border: 0 !important;
+            height: 1px !important;
+            background: linear-gradient(to right, transparent, #cbd5e1, transparent) !important;
+        }
+
+        .text-materi {
+            color: #4b5563 !important;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* OPSI KUIS BERSIH KHAS PORTAL KESEHATAN/SAINS */
+        .quiz-option {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+
+        .form-check-input:checked {
+            background-color: #0284c7;
+            border-color: #0284c7;
+        }
+
+        /* SIMULASI PANEL */
+        .panel-light-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        footer {
+            background: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Responsivitas Layar HP */
+        @media (max-width: 767.98px) {
+            .hero { text-align: center !important; padding: 130px 0 40px 0; }
+            .hero h1 { font-size: 26px !important; line-height: 1.2 !important; }
+            .hero p { font-size: 14px !important; padding: 0 15px; }
+            .img-hero-responsive { max-width: 75% !important; margin-top: 25px; }
+            .section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="img/logoo.png" alt="Logo" style="width:50px;height:50px;object-fit:contain;">
+            <span class="ms-2 fw-bold text-dark">Binary <span style="color:#0284c7;">Zawjayn</span></span>
+        </a>
+        <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="#binary">Binary</a></li>
+                <li class="nav-item"><a class="nav-link" href="#konsep">Zawjayn</a></li>
+                <li class="nav-item"><a class="nav-link" href="#integrasi">Integrasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="binary" class="hero"> 
+    <div class="container"> 
+        <div class="row align-items-center text-center text-md-start"> 
+            
+            <div class="col-md-6 pe-md-5">
+                <h1 class="mb-2">Binary dalam <br class="d-none d-md-block"> <span>Perspektif Zawjayn</span></h1>
+                <p class="mt-3 mb-4">Mengintegrasikan sistem komputasi digital dengan nilai filosofis Al-Qur'an melalui pemahaman harmoni ketetapan penciptaan yang berpasangan.</p>
+                <a href="#konsep" class="btn btn-custom">Mulai Belajar</a>
+            </div>
+            
+            <div class="col-md-6 mt-4 mt-md-0 text-center">
+                <img src="img/jeje.jpg" alt="Ilustrasi Binary Zawjayn" class="img-hero-responsive w-75 mx-auto">
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- KONSEP SECTION (3 KARTU MATERI SANGAT LENGKAP & DETIL) -->
+<section id="konsep" class="section section-grey">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-white mb-2">Konsep Binary & Zawjayn</h2>
+            <p class="text-white mx-auto" style="max-width: 600px;">Sinergi epistemologi antara kecerdasan buatan, rumpun ilmu teknologi informasi, dan ketetapan kosmologi semesta.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Kartu 1 -->
+            <div class="col-md-4">
+                <div class="card card-binary-custom h-100">
+                    <div class="card-img-wrapper">
+                        <img src="img/binery.jpg" alt="Sistem Biner" class="card-img-top-custom">
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="card-title-custom">Sistem Biner</h4>
+                        <hr class="border-tipis-custom my-3">
+                        <p class="card-text text-materi">
+                            Bahasa paling mendasar dalam arsitektur komputasi. Bergerak mutlak melalui abstraksi logika dua simbol matematika, yaitu keadaan <span class="text-dark fw-bold">0</span> (OFF) dan <span class="text-dark fw-bold">1</span> (ON) untuk merekayasa seluruh sistem data digital.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 2 -->
+            <div class="col-md-4">
+                <div class="card card-binary-custom h-100">
+                    <div class="card-img-wrapper">
+                        <img src="img/al.jpg" alt="Perspektif Zawjayn" class="card-img-top-custom">
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="card-title-custom">Konsep Zawjayn</h4>
+                        <hr class="border-tipis-custom my-3">
+                        <p class="card-text text-materi">
+                            Prinsip ketetapan fundamental di mana segala sesuatu diciptakan secara berpasangan. Entitas makro maupun mikro dirancang saling melengkapi, secara harmoni terefleksi ke dalam pola operasi bit logika biner ciptaan manusia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div class="col-md-4">
+                <div class="card card-binary-custom h-100">
+                    <div class="card-img-wrapper">
+                        <img src="img/modern.jpg" alt="Teknologi Modern" class="card-img-top-custom">
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="card-title-custom">Teknologi Modern</h4>
+                        <hr class="border-tipis-custom my-3">
+                        <p class="card-text text-materi">
+                            Manifestasi tingkat tinggi dari miliaran kombinasi sirkuit biner terintegrasi. Struktur logika tersebut berhasil melahirkan inovasi mutakhir peradaban hari ini, mulai dari agen kecerdasan buatan (AI) hingga interkoneksi jaringan global.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INTEGRASI SECTION -->
+<section id="integrasi" class="section">
+    <div class="container">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark mb-2">Integrasi Binary Zawjayn</h2>
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                Komparasi struktural presisi antara parameter logika boolean pada sistem komputer dan realitas hukum berpasangan di alam semesta.
+            </p>
+        </div>
+
+        <div class="row g-5 align-items-start mb-5">
+            <!-- Kolom Kiri: Teknologi -->
+            <div class="col-md-6">
+                <div class="pb-2 border-bottom border-secondary border-opacity-10 mb-4">
+                    <h3 class="h4 fw-bold text-dark mb-2">Dualitas Teknologi</h3>
+                    <p class="text-muted small">Gerbang logika perangkat keras komputer memproses informasi lewat dua kondisi voltase listrik yang saling berpasangan.</p>
+                </div>
+                <div class="font-monospace small">
+                    <div class="d-flex justify-content-between py-3 border-bottom border-secondary border-opacity-10">
+                        <span class="text-secondary">Sinyal Off (Low Voltage) / Salah</span>
+                        <span class="text-dark fw-bold">0 / False</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-3 border-bottom border-secondary border-opacity-10">
+                        <span class="text-secondary">Sinyal On (High Voltage) / Benar</span>
+                        <span class="text-dark fw-bold">1 / True</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kehidupan -->
+            <div class="col-md-6">
+                <div class="pb-2 border-bottom border-secondary border-opacity-10 mb-4">
+                    <h3 class="h4 fw-bold text-dark mb-2">Dualitas Kehidupan</h3>
+                    <p class="text-muted small">Rancangan makrokosmos dan kodrat penciptaan makhluk hidup yang berjalan beriringan guna menjaga stabilitas ekosistem dunia.</p>
+                </div>
+                <div class="row g-3 text-secondary small">
+                    <div class="col-6 py-2 border-bottom border-secondary border-opacity-10">
+                        <span class="d-block text-muted font-monospace" style="font-size: 0.75rem;">01. Makro</span>
+                        <span class="text-dark fw-semibold fs-6">Siang ↔ Malam</span>
+                    </div>
+                    <div class="col-6 py-2 border-bottom border-secondary border-opacity-10">
+                        <span class="d-block text-muted font-monospace" style="font-size: 0.75rem;">02. Kondisi</span>
+                        <span class="text-dark fw-semibold fs-6">Terang ↔ Gelap</span>
+                    </div>
+                    <div class="col-6 py-2 border-bottom border-secondary border-opacity-10">
+                        <span class="d-block text-muted font-monospace" style="font-size: 0.75rem;">03. Eksistensi</span>
+                        <span class="text-dark fw-semibold fs-6">Hidup ↔ Mati</span>
+                    </div>
+                    <div class="col-6 py-2 border-bottom border-secondary border-opacity-10">
+                        <span class="d-block text-muted font-monospace" style="font-size: 0.75rem;">04. Entitas</span>
+                        <span class="text-dark fw-semibold fs-6">Pria ↔ Wanita</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODEL BARIS KOMPARASI RATA TENGAH (GAYA POLOSAN WEBMD - PUTIH BERSIH) -->
+        <div class="mx-auto my-5 text-center pt-4" style="max-width: 700px;">
+            <div class="mb-4">
+                <h5 class="text-dark fw-bold tracking-wide text-uppercase mb-2" style="letter-spacing: 2px; font-size: 1rem;">MATRIKS DUALITAS SEMESTA</h5>
+                <div class="mx-auto bg-dark opacity-25" style="width: 50px; height: 1px;"></div>
+            </div>
+
+            <!-- Baris 01 -->
+            <div class="row py-3 border-bottom border-secondary border-opacity-10 align-items-center">
+                <div class="col-sm-3 mb-1 mb-sm-0">
+                    <span class="text-dark fw-bold fs-5 d-block">0 / OFF</span>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Sinyal Rendah</span>
+                </div>
+                <div class="col-sm-4 mb-2 mb-sm-0 text-start text-sm-center">
+                    <span class="text-muted small d-block">Logika Komputasi:</span>
+                    <span class="text-dark fw-medium">Sistem Statis / Berhenti</span>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"><span class="text-muted opacity-25">|</span></div>
+                <div class="col-sm-4 text-start text-sm-center">
+                    <span class="text-muted small d-block">Manifestasi Realitas:</span>
+                    <span class="text-dark fw-medium">Gelap / Malam / Istirahat</span>
+                </div>
+            </div>
+
+            <!-- Baris 02 -->
+            <div class="row py-3 border-bottom border-secondary border-opacity-10 align-items-center">
+                <div class="col-sm-3 mb-1 mb-sm-0">
+                    <span class="text-dark fw-bold fs-5 d-block">1 / ON</span>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Sinyal Tinggi</span>
+                </div>
+                <div class="col-sm-4 mb-2 mb-sm-0 text-start text-sm-center">
+                    <span class="text-muted small d-block">Logika Komputasi:</span>
+                    <span class="text-dark fw-medium">Sistem Dinamis / Bergerak</span>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"><span class="text-muted opacity-25">|</span></div>
+                <div class="col-sm-4 text-start text-sm-center">
+                    <span class="text-muted small d-block">Manifestasi Realitas:</span>
+                    <span class="text-dark fw-medium">Terang / Siang / Aktif</span>
+                </div>
+            </div>
+
+            <!-- Baris 03 -->
+            <div class="row py-3 border-bottom border-secondary border-opacity-10 align-items-center">
+                <div class="col-sm-3 mb-1 mb-sm-0">
+                    <span class="text-dark fw-bold fs-5 d-block">FALSE</span>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Boolean Null</span>
+                </div>
+                <div class="col-sm-4 mb-2 mb-sm-0 text-start text-sm-center">
+                    <span class="text-muted small d-block">Logika Komputasi:</span>
+                    <span class="text-dark fw-medium">Pernyataan Tidak Valid</span>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"><span class="text-muted opacity-25">|</span></div>
+                <div class="col-sm-4 text-start text-sm-center">
+                    <span class="text-muted small d-block">Manifestasi Realitas:</span>
+                    <span class="text-dark fw-medium">Negasi / Kebatilan / Salah</span>
+                </div>
+            </div>
+
+            <!-- Baris 04 -->
+            <div class="row py-3 border-bottom border-secondary border-opacity-10 align-items-center">
+                <div class="col-sm-3 mb-1 mb-sm-0">
+                    <span class="text-dark fw-bold fs-5 d-block">TRUE</span>
+                    <span class="text-muted small" style="font-size: 0.75rem;">Boolean Saturation</span>
+                </div>
+                <div class="col-sm-4 mb-2 mb-sm-0 text-start text-sm-center">
+                    <span class="text-muted small d-block">Logika Komputasi:</span>
+                    <span class="text-dark fw-medium">Pernyataan Valid / Tepat</span>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"><span class="text-muted opacity-25">|</span></div>
+                <div class="col-sm-4 text-start text-sm-center">
+                    <span class="text-muted small d-block">Manifestasi Realitas:</span>
+                    <span class="text-dark fw-medium">Afirmasi / Al-Haq / Benar</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULASI INTERAKTIF (BERSIH POLOSAN PREMIUM) -->
+        <div class="row g-4 pt-5 align-items-center">
+            <div class="col-lg-4">
+                <span class="text-muted opacity-75 text-uppercase tracking-widest small fw-bold d-block mb-2 font-monospace" style="font-size: 0.75rem;"></span>
+                <h4 class="fw-bold text-dark mb-2">Filosofi Keseimbangan</h4>
+                <p class="text-muted small mb-4">Ubah sakelar kontrol biner untuk melihat bagaimana logika sirkuit merefleksikan ritme alam semesta.</p>
+                
+                <div class="d-inline-flex bg-light p-1 rounded-pill border border-secondary border-opacity-25">
+                    <button class="btn btn-sm btn-dark rounded-pill px-4 py-1 font-monospace fw-bold" id="btnMode0" onclick="ubahSimulasi(0)">[ 0 ] OFF</button>
+                    <button class="btn btn-sm text-secondary rounded-pill px-4 py-1 font-monospace fw-bold" id="btnMode1" onclick="ubahSimulasi(1)">[ 1 ] ON</button>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div id="panelSimulasi" class="p-4 panel-light-box">
+                    <div class="row align-items-center text-center text-md-start">
+                        <div class="col-md-5 mb-3 mb-md-0">
+                            <span class="text-muted font-monospace small d-block mb-1">DIGITAL LOGIC</span>
+                            <h3 class="display-6 fw-bold font-monospace text-dark m-0 lh-1 mb-2" id="txtSinyal">0</h3>
+                            <h6 class="text-secondary fw-bold tracking-wide text-uppercase small m-0" id="txtKondisiDigital">Sistem Tidak Aktif</h6>
+                        </div>
+                        <div class="col-md-2 text-center my-2 my-md-0">
+                            <span class="fs-4 text-muted opacity-50 font-monospace" id="txtSimbolHubungan">⎊</span>
+                        </div>
+                        <div class="col-md-5">
+                            <span class="text-muted font-monospace small d-block mb-1">UNIVERSE MANIFESTATION</span>
+                            <h3 class="display-6 text-dark m-0 lh-1 mb-2" id="txtAlam">🌌</h3>
+                            <h6 class="text-secondary fw-bold tracking-wide text-uppercase small m-0" id="txtKondisiAlam">Malam / Istirahat</h6>
+                        </div>
+                    </div>
+                </div>
+                <p id="kesimpulanFilosofi" class="text-md-end text-muted font-monospace small mt-3 mb-0" style="font-size: 0.85rem; font-style: italic;">
+                    "Keterputusan (0) dan keterhubungan (1) melahirkan harmoni instruksi."
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUIZ SECTION (BERSIH & KONTRASTIF HIGH-READABILITY) -->
+<section id="quiz" class="section section-grey">
+    <div class="container">
+        <h2 class="text-center text-white fw-bold mb-5">Quiz Interaktif</h2>
+
+        <div class="card bg-white p-4 p-md-5 mx-auto border border-secondary border-opacity-25 shadow-sm" style="max-width: 800px; border-radius: 16px;">
+            <!-- Soal 1 -->
+            <div class="mb-4">
+                <h5 class="fw-bold text-dark mb-3">1. Apa yang dimaksud dengan sistem Binary?</h5>
+                <div class="quiz-option" onclick="selectRadio('q1_0')">
+                    <input class="form-check-input me-2" type="radio" id="q1_0" name="q1" value="0">
+                    <label class="form-check-label text-dark fw-medium" for="q1_0">Sistem komputasi yang mutlak menggunakan kombinasi angka 0 dan 1</label>
+                </div>
+                <div class="quiz-option" onclick="selectRadio('q1_1')">
+                    <input class="form-check-input me-2" type="radio" id="q1_1" name="q1" value="1">
+                    <label class="form-check-label text-muted" for="q1_1">Sistem desimal biasa yang menghitung angka dari 1 sampai 10</label>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary border-opacity-10">
+
+            <!-- Soal 2 -->
+            <div class="mb-4">
+                <h5 class="fw-bold text-dark mb-3">2. QS. Adh-Dhariyat ayat 49 secara spesifik menjelaskan tentang?</h5>
+                <div class="quiz-option" onclick="selectRadio('q2_0')">
+                    <input class="form-check-input me-2" type="radio" id="q2_0" name="q2" value="0">
+                    <label class="form-check-label text-dark fw-medium" for="q2_0">Hukum ketetapan penciptaan segala sesuatu secara berpasang-pasangan</label>
+                </div>
+                <div class="quiz-option" onclick="selectRadio('q2_1')">
+                    <input class="form-check-input me-2" type="radio" id="q2_1" name="q2" value="1">
+                    <label class="form-check-label text-muted" for="q2_1">Perintah syariat berpuasa di bulan Ramadhan</label>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary border-opacity-10">
+
+            <!-- Soal 3 -->
+            <div class="mb-4">
+                <h5 class="fw-bold text-dark mb-3">3. Apa korelasi filosofis utama antara Binary dan Zawjayn?</h5>
+                <div class="quiz-option" onclick="selectRadio('q3_0')">
+                    <input class="form-check-input me-2" type="radio" id="q3_0" name="q3" value="0">
+                    <label class="form-check-label text-dark fw-medium" for="q3_0">Keduanya merepresentasikan konsep dualitas/pasangan demi kestabilan sistem</label>
+                </div>
+                <div class="quiz-option" onclick="selectRadio('q3_1')">
+                    <input class="form-check-input me-2" type="radio" id="q3_1" name="q3" value="1">
+                    <label class="form-check-label text-muted" for="q3_1">Keduanya merupakan bahasa pemrograman tingkat tinggi (High-Level)</label>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button class="btn btn-custom btn-lg px-5" onclick="cekQuiz()">Submit Jawaban</button>
+            </div>
+
+            <div id="hasilQuiz" class="mt-4 text-center"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="m-0 text-muted small">
+        &copy; 2026 Analisis Binary dalam Perspektif Zawjayn. All Rights Reserved.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bundle.min.js"></script>
+<script>
+function selectRadio(id) {
+    document.getElementById(id).checked = true;
+}
+
+// Manajemen Logika Simulasi Interaktif Rapi Minimalis
+function ubahSimulasi(mode) {
+    const btn0 = document.getElementById("btnMode0");
+    const btn1 = document.getElementById("btnMode1");
+    const txtSinyal = document.getElementById("txtSinyal");
+    const txtKondisiDigital = document.getElementById("txtKondisiDigital");
+    const txtAlam = document.getElementById("txtAlam");
+    const txtKondisiAlam = document.getElementById("txtKondisiAlam");
+    const kesimpulan = document.getElementById("kesimpulanFilosofi");
+
+    if(mode === 0) {
+        btn0.className = "btn btn-sm btn-dark rounded-pill px-4 py-1 font-monospace fw-bold";
+        btn1.className = "btn btn-sm text-secondary rounded-pill px-4 py-1 font-monospace fw-bold";
+        txtSinyal.innerText = "0";
+        txtKondisiDigital.innerText = "Sistem Tidak Aktif";
+        txtAlam.innerText = "🌌";
+        txtKondisiAlam.innerText = "Malam / Istirahat";
+        kesimpulan.innerText = '"Keterputusan (0) dan keterhubungan (1) melahirkan harmoni instruksi."';
+    } else {
+        btn0.className = "btn btn-sm text-secondary rounded-pill px-4 py-1 font-monospace fw-bold";
+        btn1.className = "btn btn-sm btn-dark rounded-pill px-4 py-1 font-monospace fw-bold";
+        txtSinyal.innerText = "1";
+        txtKondisiDigital.innerText = "Sistem Beroperasi";
+        txtAlam.innerText = "☀️";
+        txtKondisiAlam.innerText = "Siang / Aktivitas";
+        kesimpulan.innerText = '"Energi dinamis (1) melengkapi kestabilan ruang statis (0)."';
+    }
+}
+
+function cekQuiz(){
+    let skor = 0;
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+
+    if(!q1 || !q2 || !q3){
+        document.getElementById("hasilQuiz").innerHTML =
+        "<div class='alert alert-secondary mt-3 text-dark bg-light border-secondary small'>⚠️ Jawab semua pertanyaan terlebih dahulu sebelum submit!</div>";
+        return;
+    }
+
+    if(q1.value == "0") skor++;
+    if(q2.value == "0") skor++;
+    if(q3.value == "0") skor++;
+
+    let pesan = "";
+    if(skor == 3){
+        pesan = "🎉 Luar Biasa! Anda memahami hubungan Binary dan Zawjayn dengan sempurna.";
+    }else if(skor == 2){
+        pesan = "👍 Bagus! Pemahaman Anda mengenai dualitas sistem digital sudah cukup matang.";
+    }else{
+        pesan = "📚 Silakan baca kembali integrasi filosofi materi Binary dan Zawjayn di atas.";
+    }
+
+    document.getElementById("hasilQuiz").innerHTML = `
+    <div class="alert mt-4 text-center border border-secondary border-opacity-25 bg-light text-dark">
+        <h5 class="fw-bold mb-1">Hasil Evaluasi</h5>
+        <h3 class="fw-bold text-success my-2">${skor} / 3 Benar</h3>
+        <p class="mb-0 small text-muted">${pesan}</p>
+    </div>
+    `;
+}
+</script>
+</body>
+</html>
